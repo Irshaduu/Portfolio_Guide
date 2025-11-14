@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Screenshots</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #06070a 0%, #0b1220 100%);
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #b9cbe6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .screenshot-container {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .screenshot-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            border-color: rgba(96,165,250,0.15);
+        }
+
+        .screenshot {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .screenshot-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Screenshots contain code line numbers</h1>
+    </div>
+
+    <div class="container">
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot1.png' %}" alt="Screenshot 1" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot2.png' %}" alt="Screenshot 2" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot3.png' %}" alt="Screenshot 3" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot4.png' %}" alt="Screenshot 4" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot5.png' %}" alt="Screenshot 5" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot6.png' %}" alt="Screenshot 6" class="screenshot">
+        </div>
+        <div class="screenshot-container">
+            <img src="{% static 'shots/shot7.png' %}" alt="Screenshot 7" class="screenshot">
+        </div>
+    </div>
+</body>
+</html>

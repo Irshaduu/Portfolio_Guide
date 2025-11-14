@@ -1,0 +1,1449 @@
+<!--showcase.html-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Code Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Add Material Icons for the play icon -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Dark theme matching customization guide */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #06070a 0%, #0b1220 100%);
+      color: #e6eef8;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header styling */
+    .header {
+      background: linear-gradient(135deg, #0f1724 0%, #071124 100%);
+      color: #e6eef8;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.7);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    /* Code icon for header */
+    .header h1::before {
+      content: "";
+      width: 28px;
+      height: 28px;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-block;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/></svg>");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.95;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+
+    .header p {
+      font-size: 1rem;
+      color: rgba(230,238,248,0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Stats section */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+    }
+
+    .stat-label {
+      color: #9fb0d6;
+      font-size: 0.9rem;
+    }
+
+    .stat-value {
+      color: #93c5fd;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Code section */
+    .code-section {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.7);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, #0f1724 0%, #071124 100%);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .section-title {
+      color: #e6eef8;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-badge {
+      background: rgba(96,165,250,0.12);
+      color: #93c5fd;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(96,165,250,0.06);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(96,165,250,0.1));
+      border: 1px solid rgba(96,165,250,0.2);
+      color: #e6eef8;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(96,165,250,0.15));
+      border-color: rgba(96,165,250,0.4);
+      box-shadow: 0 4px 16px rgba(96,165,250,0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* Run Button Styles */
+    .run-btn {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.1));
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      color: #e6eef8;
+      padding: 0.75rem;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      text-decoration: none;
+      width: 48px;
+      height: 48px;
+      aspect-ratio: 1;
+    }
+
+    .run-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(34, 197, 94, 0.15));
+      border-color: rgba(34, 197, 94, 0.4);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.2);
+      color: #e6eef8;
+      text-decoration: none;
+    }
+
+    .run-btn:active {
+      transform: translateY(0) scale(1);
+    }
+
+    .run-btn .material-icons {
+      font-size: 1.2rem;
+      margin-left: 2px;
+    }
+
+    /* Textarea */
+    .code-container {
+      padding: 2rem;
+    }
+
+    textarea {
+      width: 100%;
+      height: 500px;
+      background: #06070a;
+      color: #e6eef8;
+      border: 2px solid rgba(255,255,255,0.04);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: rgba(96,165,250,0.4);
+      box-shadow: 0 0 0 3px rgba(96,165,250,0.1);
+    }
+
+    textarea::placeholder {
+      color: #6b7c9a;
+    }
+
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(96,165,250,0.15));
+      color: #e6eef8;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(96,165,250,0.3);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 500;
+      animation: slideIn 0.3s ease;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .notification.show {
+      display: flex;
+    }
+
+    /* Customization Guide Section */
+    .customization-guide {
+      background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(96,165,250,0.04));
+      border: 1px solid rgba(96,165,250,0.15);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-top: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .guide-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .guide-text {
+      color: #e6eef8;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .guide-button {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      color: white;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 8px rgba(96,165,250,0.3);
+      white-space: nowrap;
+    }
+
+    .guide-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(96,165,250,0.4);
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .guide-button:active {
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      background: transparent;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .footer p {
+      font-size: 0.875rem;
+      color: #9fb0d6;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 0;
+      }
+
+      .header {
+        padding: 2rem 1.5rem;
+        border-radius: 0;
+        margin-bottom: 1rem;
+      }
+
+      .header h1 {
+        font-size: 1.5rem;
+        padding-left: 35px;
+      }
+
+      .header h1::before {
+        width: 24px;
+        height: 24px;
+      }
+
+      .stats {
+        gap: 1rem;
+      }
+
+      .stat-item {
+        padding: 0.5rem 1rem;
+      }
+
+      .code-section {
+        border-radius: 0;
+      }
+
+      .section-header {
+        padding: 1.25rem 1.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      button {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .run-btn {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+      }
+      
+      .run-btn .material-icons {
+        font-size: 1.1rem;
+      }
+
+      .code-container {
+        padding: 1.5rem;
+      }
+
+      textarea {
+        height: 400px;
+        font-size: 0.85rem;
+      }
+
+      .notification {
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .customization-guide {
+        padding: 1.25rem 1.5rem;
+        margin-top: 1rem;
+      }
+
+      .guide-content {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .guide-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .code-section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        background: white;
+      }
+
+      .header {
+        background: white;
+        color: black;
+      }
+
+      .header h1::before {
+        display: none;
+      }
+
+      button, .run-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Skills List Full Code</h1>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Lines:</span>
+          <span class="stat-value" id="lineCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Characters:</span>
+          <span class="stat-value" id="charCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Size:</span>
+          <span class="stat-value" id="sizeCount">0 KB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-section" role="region" aria-labelledby="codeTitle">
+      <div class="section-header">
+        <div class="section-title" id="codeTitle">
+          ▸ Full Code
+          <span class="feature-badge">Ready to Use — Just Replace with Your Details</span>
+        </div>
+        <div class="controls" role="group" aria-label="Code controls">
+          <!-- Run button now on the left side -->
+          <a href="{% url 'run_skills' %}" class="run-btn" id="runBtn" aria-label="Run code in blue theme">
+            <span class="material-icons">play_arrow</span>
+          </a>
+          <button id="copyBtn" aria-label="Copy code to clipboard">⎘ Copy Code</button>
+          <button id="downloadBtn" aria-label="Download code as HTML file">⇓ Download</button>
+        </div>
+      </div>
+
+      <div class="code-container">
+        {% verbatim %}
+        <textarea id="inputCode" placeholder="Paste your HTML code here..." spellcheck="false" aria-label="Code editor">
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Interactive Skills Showcase - Mohammed Irshad C</title>
+                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+                <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <style>
+                    :root {
+                        --primary: #1a365d;
+                        --secondary: #2c5282;
+                        --accent: #3182ce;
+                        --accent-light: #63b3ed;
+                        --light: #ebf8ff;
+                        --dark: #1a202c;
+                        --darker: #0f1419;
+                        --gray: #4a5568;
+                        --light-gray: #edf2f7;
+                        --white: #ffffff;
+                        --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+                        --shadow-md: 0 8px 15px rgba(0, 0, 0, 0.1);
+                        --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1);
+                        --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+                        --accent-color: var(--accent);
+                        --border-color: rgba(0, 0, 0, 0.1);
+                    }
+                    
+                    * {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
+                    
+                    body {
+                        font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                        line-height: 1.6;
+                        color: var(--white);
+                        background-color: var(--darker);
+                        overflow-x: hidden;
+                    }
+                    
+                    /* Navigation */
+                    .nav {
+                        display: flex;
+                        justify-content: center;
+                        margin-bottom: 3rem;
+                        flex-wrap: wrap;
+                        gap: 1rem;
+                    }
+                    
+                    .nav-btn {
+                        padding: 0.7rem 1.5rem;
+                        background: rgba(49, 130, 206, 0.1);
+                        border: 1px solid rgba(49, 130, 206, 0.3);
+                        border-radius: 30px;
+                        color: var(--white);
+                        text-decoration: none;
+                        font-weight: 500;
+                        transition: all 0.3s ease;
+                        display: flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                    }
+                    
+                    .nav-btn:hover, .nav-btn.active {
+                        background: rgba(49, 130, 206, 0.2);
+                        border-color: var(--accent);
+                        transform: translateY(-3px);
+                    }
+                    
+                    .nav-btn .material-icons {
+                        font-size: 1.2rem;
+                    }
+                    
+                    /* Section Styles */
+                    .section {
+                        margin-bottom: 5rem;
+                        opacity: 0;
+                        transform: translateY(20px);
+                        animation: fadeIn 0.8s ease-out forwards;
+                    }
+                    
+                    .section:nth-child(2) { animation-delay: 0.2s; }
+                    .section:nth-child(3) { animation-delay: 0.4s; }
+                    
+                    @keyframes fadeIn {
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                    
+                    .section-title {
+                        font-size: 2.5rem;
+                        font-weight: 700;
+                        color: var(--white);
+                        margin-bottom: 2.5rem;
+                        text-align: center;
+                        position: relative;
+                        padding-bottom: 1rem;
+                    }
+                    
+                    .section-title::after {
+                        content: '';
+                        position: absolute;
+                        bottom: 0;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        width: 80px;
+                        height: 4px;
+                        background: linear-gradient(90deg, var(--accent), var(--secondary));
+                        border-radius: 2px;
+                    }
+                    
+                    /* Radar Chart Section */
+                    .chart-container {
+                        position: relative;
+                        height: 400px;
+                        width: 100%;
+                        margin: 0 auto;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                    
+                    .rotating-chart-wrapper {
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        animation: rotate 30s linear infinite;
+                    }
+                    
+                    @keyframes rotate {
+                        from { transform: rotate(0deg); }
+                        to { transform: rotate(360deg); }
+                    }
+                    
+                    .chart-controls {
+                        position: absolute;
+                        top: 20px;
+                        right: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.5rem;
+                        z-index: 10;
+                    }
+                    
+                    .chart-btn {
+                        padding: 0.5rem 1rem;
+                        background: rgba(49, 130, 206, 0.2);
+                        border: 1px solid rgba(49, 130, 206, 0.3);
+                        border-radius: 20px;
+                        color: var(--white);
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        font-size: 0.9rem;
+                        text-align: right;
+                    }
+                    
+                    .chart-btn:hover {
+                        background: rgba(49, 130, 206, 0.4);
+                        transform: translateY(-2px);
+                    }
+                    
+                    /* Skills Ice Cubes Section */
+                    .skills-container {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 2rem;
+                    }
+                    
+                    .category-group {
+                        background: rgba(26, 54, 93, 0.3);
+                        border-radius: 16px;
+                        padding: 2rem;
+                        box-shadow: var(--shadow-lg);
+                        border: 1px solid rgba(49, 130, 206, 0.2);
+                        height: 100%;
+                    }
+                    
+                    .category-title {
+                        font-size: 1.8rem;
+                        font-weight: 700;
+                        color: var(--accent-light);
+                        margin-bottom: 1.5rem;
+                        display: flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                    }
+                    
+                    .category-title .material-icons {
+                        font-size: 1.8rem;
+                    }
+                    
+                    .ice-cubes-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                        gap: 0.8rem;
+                    }
+                    
+                    .ice-cube {
+                        background: rgba(49, 130, 206, 0.15);
+                        border-radius: 12px;
+                        padding: 0.7rem;
+                        text-align: center;
+                        transition: all 0.3s ease;
+                        border: 1px solid rgba(49, 130, 206, 0.2);
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        position: relative;
+                        overflow: hidden;
+                        animation: melting 4s infinite alternate;
+                    }
+                    
+                    @keyframes melting {
+                        0% { 
+                            border-radius: 12px; 
+                            transform: scale(1) rotate(0deg);
+                            box-shadow: 0 4px 8px rgba(49, 130, 206, 0.2);
+                        }
+                        50% { 
+                            border-radius: 8px 15px 20px 10px; 
+                            transform: scale(0.98) rotate(1deg);
+                            box-shadow: 0 2px 10px rgba(49, 130, 206, 0.3);
+                        }
+                        100% { 
+                            border-radius: 15px 8px 10px 20px; 
+                            transform: scale(0.96) rotate(-1deg);
+                            box-shadow: 0 1px 12px rgba(49, 130, 206, 0.4);
+                        }
+                    }
+                    
+                    .ice-cube::before {
+                        content: '';
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 6px;
+                        background: linear-gradient(to bottom, transparent, rgba(99, 179, 237, 0.4));
+                        border-radius: 0 0 50% 50%;
+                        animation: drip 3s infinite alternate;
+                    }
+                    
+                    @keyframes drip {
+                        0% { height: 6px; opacity: 0.3; }
+                        100% { height: 12px; opacity: 0.7; }
+                    }
+                    
+                    .ice-cube:hover {
+                        animation-play-state: paused;
+                        transform: translateY(-5px) scale(1.02);
+                        background: rgba(49, 130, 206, 0.25);
+                        box-shadow: var(--shadow-md);
+                        border-radius: 12px;
+                    }
+                    
+                    .ice-cube:hover::before {
+                        animation-play-state: paused;
+                        height: 6px;
+                        opacity: 0.3;
+                    }
+                    
+                    .ice-cube-icon {
+                        font-size: 1.4rem;
+                        color: var(--accent-light);
+                        margin-bottom: 0.4rem;
+                    }
+                    
+                    .ice-cube-name {
+                        font-size: 0.8rem;
+                        font-weight: 600;
+                        color: var(--white);
+                    }
+                    
+                    .ice-cube-level {
+                        font-size: 0.65rem;
+                        color: var(--gray);
+                        margin-top: 0.2rem;
+                    }
+                    
+                    /* Back to Portfolio Button */
+                    .back-btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                        padding: 0.9rem 1.8rem;
+                        background: var(--accent);
+                        color: var(--white);
+                        border-radius: 50px;
+                        font-size: 1rem;
+                        font-weight: 600;
+                        text-decoration: none;
+                        transition: all 0.3s ease;
+                        margin: 2rem auto;
+                        box-shadow: var(--shadow-md);
+                    }
+                    
+                    .back-btn:hover {
+                        background: var(--secondary);
+                        transform: translateY(-3px);
+                        box-shadow: var(--shadow-lg);
+                    }
+                    
+                    /* Ferris Wheel Effect for Skill Labels */
+                    .skill-labels-container {
+                        position: absolute;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                    }
+                    
+                    .skill-label {
+                        position: absolute;
+                        color: var(--white);
+                        font-weight: 600;
+                        font-size: 14px;
+                        padding: 6px 12px;
+                        background: rgba(49, 130, 206, 0.7);
+                        border-radius: 20px;
+                        white-space: nowrap;
+                        box-shadow: var(--shadow-md);
+                        transform-origin: center;
+                        animation: counter-rotate 30s linear infinite;
+                    }
+                    
+                    @keyframes counter-rotate {
+                        from { transform: translate(-50%, -50%) rotate(0deg); }
+                        to { transform: translate(-50%, -50%) rotate(-360deg); }
+                    }
+                    
+                    /* Responsive Design */
+                    @media (max-width: 1024px) {
+                        .skills-container {
+                            grid-template-columns: repeat(2, 1fr);
+                        }
+                    }
+                    
+                    @media (max-width: 768px) {
+                        .section-title {
+                            font-size: 2rem;
+                        }
+                        
+                        .chart-container {
+                            height: 300px;
+                            margin-bottom: 5rem; /* Added extra space for controls */
+                        }
+                        
+                        .ice-cubes-grid {
+                            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                            gap: 0.6rem;
+                        }
+                        
+                        .chart-controls {
+                            position: static;
+                            flex-direction: row;
+                            justify-content: center;
+                            margin-top: 1rem;
+                            margin-bottom: 2rem; /* Added bottom margin */
+                            width: 100%;
+                            padding: 0 1rem; /* Added padding */
+                        }
+                        
+                        .skills-container {
+                            grid-template-columns: 1fr;
+                        }
+                        
+                        /* Mobile Optimizations - Keep animations but adjust for performance */
+                        .rotating-chart-wrapper {
+                            animation: rotate 30s linear infinite;
+                        }
+                        
+                        .ice-cube {
+                            animation: melting 4s infinite alternate;
+                        }
+                        
+                        .skill-label {
+                            animation: counter-rotate 30s linear infinite;
+                        }
+                        
+                        .chart-btn {
+                            padding: 0.8rem 1.2rem;
+                            font-size: 1rem;
+                        }
+                        
+                        .ice-cube-name {
+                            font-size: 0.9rem;
+                        }
+                        
+                        .ice-cube-level {
+                            font-size: 0.75rem;
+                        }
+                        
+                        .ice-cube:active {
+                            transform: translateY(-5px) scale(1.02);
+                            background: rgba(49, 130, 206, 0.25);
+                        }
+                    }
+                </style>
+            </head>
+            <body>
+                
+                <!-- Radar Chart Section -->
+                <div class="section" id="radar">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="chart-container">
+                        <div class="rotating-chart-wrapper">
+                            <canvas id="skillsRadarChart"></canvas>
+                            <div class="skill-labels-container" id="skillLabelsContainer"></div>
+                        </div>
+                    </div>
+                    <div class="chart-controls">
+                        <button class="chart-btn" onclick="updateRadarChart('all')">All Skills</button>
+                        <button class="chart-btn" onclick="updateRadarChart('backend')">Backend</button>
+                        <button class="chart-btn" onclick="updateRadarChart('frontend')">Frontend</button>
+                        <button class="chart-btn" onclick="updateRadarChart('tools')">Tools</button>
+                    </div>
+                </div>
+                
+                <!-- Skills Categories Section -->
+                <div class="section" id="categories">
+                    <h2 class="section-title">Skill Categories</h2>
+                    <div class="skills-container">
+                        <!-- Core Languages Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">code</span>
+                                Core Languages
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-python"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Python</div>
+                                    <div class="ice-cube-level">Advanced</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="ice-cube-name">SQL</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="ice-cube-name">C</div>
+                                    <div class="ice-cube-level">Basic</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-js-square"></i>
+                                    </div>
+                                    <div class="ice-cube-name">JavaScript</div>
+                                    <div class="ice-cube-level">Basic</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Backend & APIs Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">api</span>
+                                Backend & APIs
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-server"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Django</div>
+                                    <div class="ice-cube-level">Advanced</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-plug"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Django REST</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </div>
+                                    <div class="ice-cube-name">RESTful APIs</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Authentication</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-vial"></i>
+                                    </div>
+                                    <div class="ice-cube-name">API Testing</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Frontend & UI Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">brush</span>
+                                Frontend & UI
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-html5"></i>
+                                    </div>
+                                    <div class="ice-cube-name">HTML & CSS</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-bootstrap"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Bootstrap</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Responsive Design</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-universal-access"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Accessibility</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Performance</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Databases Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">storage</span>
+                                Databases
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="ice-cube-name">MySQL</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="ice-cube-name">PostgreSQL</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <div class="ice-cube-name">SQLite</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- DevOps & Deployment Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">cloud</span>
+                                Deployment
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-docker"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Docker</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-cloud"></i>
+                                    </div>
+                                    <div class="ice-cube-name">PythonAnywhere</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-github"></i>
+                                    </div>
+                                    <div class="ice-cube-name">GitHub</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tools & Collaboration Category -->
+                        <div class="category-group">
+                            <h3 class="category-title">
+                                <span class="material-icons">build</span>
+                                Tools
+                            </h3>
+                            <div class="ice-cubes-grid">
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fab fa-git-alt"></i>
+                                    </div>
+                                    <div class="ice-cube-name">Git & GitHub</div>
+                                </div>
+                                <div class="ice-cube">
+                                    <div class="ice-cube-icon">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div class="ice-cube-name">AI Tools</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            
+                <script>
+                    // Initialize Radar Chart
+                    let ctx = document.getElementById('skillsRadarChart').getContext('2d');
+                    let skillsRadarChart;
+                    
+                    // Data for different radar chart views
+                    const radarData = {
+                        all: {
+                            labels: [
+                                'Python', 'Django', 'Django REST', 'HTML/CSS', 
+                                'JavaScript', 'SQL', 'Databases', 'Git/GitHub',
+                                'Testing', 'DevOps', 'Frontend Design', 'APIs'
+                            ],
+                            data: [90, 95, 85, 80, 45, 75, 75, 85, 75, 65, 75, 85]
+                        },
+                        backend: {
+                            labels: [
+                                'Python', 'Django', 'Django REST', 'APIs', 
+                                'Authentication', 'SQL', 'Databases', 'Testing'
+                            ],
+                            data: [90, 95, 85, 85, 80, 75, 75, 75]
+                        },
+                        frontend: {
+                            labels: [
+                                'HTML/CSS', 'JavaScript', 'Bootstrap', 
+                                'Responsive Design', 'Accessibility', 'Performance'
+                            ],
+                            data: [80, 45, 75, 80, 70, 65]
+                        },
+                        tools: {
+                            labels: [
+                                'Git/GitHub', 'Docker', 'PythonAnywhere', 
+                                'GitHub Actions', 'AI Tools', 'Postman'
+                            ],
+                            data: [85, 65, 75, 50, 75, 75]
+                        }
+                    };
+                    
+                    // Create skill labels as separate HTML elements
+                    function createSkillLabels(labels) {
+                        const container = document.getElementById('skillLabelsContainer');
+                        container.innerHTML = '';
+                        
+                        const centerX = container.offsetWidth / 2;
+                        const centerY = container.offsetHeight / 2;
+                        const radius = Math.min(centerX, centerY) * 0.9;
+                        
+                        labels.forEach((label, index) => {
+                            const angle = (index * 2 * Math.PI / labels.length) - Math.PI / 2;
+                            const x = centerX + radius * Math.cos(angle);
+                            const y = centerY + radius * Math.sin(angle);
+                            
+                            const labelElement = document.createElement('div');
+                            labelElement.className = 'skill-label';
+                            labelElement.textContent = label;
+                            labelElement.style.left = `${x}px`;
+                            labelElement.style.top = `${y}px`;
+                            
+                            container.appendChild(labelElement);
+                        });
+                    }
+                    
+                    // Create initial radar chart
+                    function createRadarChart(dataKey = 'all') {
+                        const data = radarData[dataKey];
+                        
+                        if (skillsRadarChart) {
+                            skillsRadarChart.destroy();
+                        }
+                        
+                        skillsRadarChart = new Chart(ctx, {
+                            type: 'radar',
+                            data: {
+                                labels: data.labels,
+                                datasets: [{
+                                    label: 'Skill Proficiency',
+                                    data: data.data,
+                                    backgroundColor: 'rgba(49, 130, 206, 0)',
+                                    borderColor: 'rgba(49, 130, 206, 0)',
+                                    borderWidth: 0,
+                                    pointBackgroundColor: 'rgba(49, 130, 206, 0)',
+                                    pointBorderColor: 'rgba(49, 130, 206, 0)',
+                                    pointHoverBackgroundColor: 'rgba(49, 130, 206, 0)',
+                                    pointHoverBorderColor: 'rgba(49, 130, 206, 0)',
+                                    pointRadius: 0,
+                                    pointHoverRadius: 0
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    r: {
+                                        angleLines: {
+                                            color: 'rgba(255, 255, 255, 0.2)'
+                                        },
+                                        grid: {
+                                            color: 'rgba(255, 255, 255, 0.2)'
+                                        },
+                                        pointLabels: {
+                                            display: false
+                                        },
+                                        ticks: {
+                                            display: false,
+                                            backdropColor: 'transparent',
+                                            showLabelBackdrop: false
+                                        },
+                                        suggestedMin: 0,
+                                        suggestedMax: 100
+                                    }
+                                },
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        enabled: false
+                                    }
+                                }
+                            }
+                        });
+                        
+                        createSkillLabels(data.labels);
+                    }
+                    
+                    // Update radar chart based on selection
+                    function updateRadarChart(dataKey) {
+                        const chartContainer = document.querySelector('.chart-container');
+                        const oldWrapper = document.querySelector('.rotating-chart-wrapper');
+                        const newWrapper = document.createElement('div');
+                        newWrapper.className = 'rotating-chart-wrapper';
+                        newWrapper.innerHTML = '<canvas id="skillsRadarChart"></canvas><div class="skill-labels-container" id="skillLabelsContainer"></div>';
+                        
+                        chartContainer.replaceChild(newWrapper, oldWrapper);
+                        
+                        ctx = document.getElementById('skillsRadarChart').getContext('2d');
+                        
+                        createRadarChart(dataKey);
+                        
+                        document.querySelectorAll('.chart-btn').forEach(btn => {
+                            btn.style.background = 'rgba(49, 130, 206, 0.2)';
+                        });
+                        event.target.style.background = 'rgba(49, 130, 206, 0.4)';
+                    }
+                    
+                    // Smooth scrolling for navigation links
+                    document.querySelectorAll('.nav-btn').forEach(anchor => {
+                        anchor.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            
+                            document.querySelectorAll('.nav-btn').forEach(btn => {
+                                btn.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                            
+                            const targetId = this.getAttribute('href');
+                            const targetSection = document.querySelector(targetId);
+                            if (targetSection) {
+                                targetSection.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }
+                        });
+                    });
+                    
+                    // Initialize radar chart on page load
+                    document.addEventListener('DOMContentLoaded', function() {
+                        createRadarChart('all');
+                    });
+                </script>
+            </body>
+            </html>
+        </textarea>
+        {% endverbatim %}
+      </div>
+    </div>
+
+    <!-- Customization Guide Section -->
+    <div class="customization-guide">
+      <div class="guide-content">
+        <p class="guide-text">Copy the code, create skills_list.html, and link it in the portfolio page at line: 2391</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Everything seems big until you start working on it.</p>
+    </div>
+  </div>
+
+  <div id="notification" class="notification" role="status" aria-live="polite">
+    <span id="notificationText"></span>
+  </div>
+
+  <script>
+    // Elements
+    const inputCode = document.getElementById('inputCode');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    const lineCount = document.getElementById('lineCount');
+    const charCount = document.getElementById('charCount');
+    const sizeCount = document.getElementById('sizeCount');
+
+    function showNotification(message, timeout = 2500) {
+      notificationText.textContent = message;
+      notification.classList.add('show');
+      clearTimeout(showNotification._t);
+      showNotification._t = setTimeout(() => notification.classList.remove('show'), timeout);
+    }
+
+    function updateStats() {
+      const code = inputCode.value || '';
+      const lines = code.split('\n').length;
+      const chars = code.length;
+      const size = (new Blob([code]).size / 1024).toFixed(2);
+      lineCount.textContent = lines.toLocaleString();
+      charCount.textContent = chars.toLocaleString();
+      sizeCount.textContent = size + ' KB';
+    }
+
+    function stripInjectedLiveServer(code) {
+      return code.replace(/<!--\s*Code injected by live-server\s*-->[\s\S]*?<script[\s\S]*?>[\s\S]*?<\/script>\s*/gi, '');
+    }
+
+    async function copyCode() {
+      let code = inputCode.value || '';
+      code = stripInjectedLiveServer(code);
+
+      if (!code.trim()) {
+        showNotification('⚠ No code to copy');
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(code);
+          showNotification('✓ Code copied to clipboard!');
+          return;
+        } catch (err) {
+          console.warn('navigator.clipboard failed:', err);
+        }
+      }
+
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = code;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'absolute';
+        tmp.style.left = '-9999px';
+        document.body.appendChild(tmp);
+        const sel = document.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(tmp);
+        sel.removeAllRanges();
+        sel.addRange(range);
+
+        const successful = document.execCommand('copy');
+        sel.removeAllRanges();
+        document.body.removeChild(tmp);
+
+        if (successful) {
+          showNotification('✓ Code copied to clipboard');
+        } else {
+          showNotification('✗ Copy failed');
+        }
+      } catch (err) {
+        console.error('fallback copy failed', err);
+        showNotification('✗ Copy failed — permission denied or unsupported');
+      }
+    }
+
+    function downloadCode() {
+      let code = inputCode.value || '';
+      code = stripInjectedLiveServer(code);
+
+      if (!code.trim()) {
+        showNotification('⚠ No code to download');
+        return;
+      }
+
+      const blob = new Blob([code], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      a.href = url;
+      a.download = `portfolio-${timestamp}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showNotification('✓ Code downloaded!');
+    }
+
+    inputCode.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        downloadCode();
+      }
+    });
+
+    inputCode.addEventListener('input', updateStats);
+    copyBtn.addEventListener('click', copyCode);
+    downloadBtn.addEventListener('click', downloadCode);
+
+    updateStats();
+  </script>
+</body>
+</html>

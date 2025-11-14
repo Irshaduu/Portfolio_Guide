@@ -1,0 +1,998 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Portfolio Customization Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg,#06070a 0%, #0b1220 100%);
+            color: #e6eef8;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.7);
+            overflow: visible;
+            border: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f1724 0%, #071124 100%);
+            color: #e6eef8;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .header h1::before {
+            content: "";
+            width: 28px;
+            height: 28px;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-block;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='7' width='18' height='13' rx='2'/><path d='M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2'/></svg>");
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.95;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: rgba(230,238,248,0.9);
+        }
+
+        .content {
+            padding: 2rem;
+            overflow: visible;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e6eef8;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .priority-critical {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .priority-high {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fdba74;
+            border: 1px solid rgba(251, 146, 60, 0.2);
+        }
+
+        .priority-medium {
+            background: rgba(96, 165, 250, 0.15);
+            color: #93c5fd;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .screenshots-section {
+            margin-bottom: 3rem;
+            padding: 0.75rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.005));
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.03);
+            overflow: visible;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .screenshots-section:hover {
+            background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.015));
+            border-color: rgba(96,165,250,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .screenshot-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        .screenshot-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .arrow-external {
+            position: absolute;
+            right: 10px;
+            top: 25%;
+            transform: translateY(0);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .sliding-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(59,130,246,0.15));
+            border-radius: 50%;
+            border: 1px solid rgba(96,165,250,0.2);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .screenshots-section:hover .sliding-arrow {
+            background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(59,130,246,0.25));
+            border-color: rgba(96,165,250,0.3);
+            transform: scale(1.05);
+        }
+
+        .arrow-icon {
+            color: #93c5fd;
+            font-size: 20px;
+            animation: slideRight 2s infinite;
+        }
+
+        @keyframes slideRight {
+            0% {
+                transform: translateX(-3px);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateX(3px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-3px);
+                opacity: 0.7;
+            }
+        }
+
+        .info-box {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-left: 4px solid rgba(96,165,250,0.14);
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            color: #c9d8ee;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+        }
+
+        .info-box p {
+            font-size: 0.95rem;
+            color: #b9cbe6;
+        }
+
+        .warning-box {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), rgba(239, 68, 68, 0.04));
+            border-left: 4px solid rgba(239, 68, 68, 0.4);
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            color: #fca5a5;
+        }
+
+        .warning-box p {
+            font-size: 0.95rem;
+            color: #fca5a5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #cbd9f2;
+        }
+
+        thead {
+            background: transparent;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.875rem 1rem;
+            font-weight: 600;
+            color: #e6eef8;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: #b9cbe6;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,0.01);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .line-number {
+            display: inline-block;
+            background: rgba(96,165,250,0.12);
+            color: #93c5fd;
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid rgba(96,165,250,0.06);
+            white-space: nowrap;
+        }
+
+        .item-description {
+            font-size: 0.85rem;
+            color: #9fb0d6;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .footer {
+            background: transparent;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .footer p {
+            font-size: 0.875rem;
+            color: #9fb0d6;
+        }
+
+        @media (max-width: 768px) {
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+                gap: 0.875rem;
+            }
+
+            .screenshot-img {
+                height: 200px;
+            }
+
+            .arrow-external {
+                right: 10px;
+                top: auto;
+                bottom: 10px;
+                transform: rotate(90deg);
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.625rem 0.75rem;
+            }
+
+            .line-number {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .screenshots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Portfolio Customization Guide</h1>
+            <p>Complete reference for personalizing your portfolio</p>
+        </div>
+
+        <div class="content">
+            <!-- Screenshots Section -->
+            <div class="screenshots-section" data-url="{% url 'screenshots' %}" onclick="window.location.href=this.dataset.url">
+                <div class="screenshots-grid">
+                    <div class="screenshot-card">
+                        <img src="{% static 'shots/shot1.png' %}" alt="Portfolio Screenshot 1" class="screenshot-img">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="{% static 'shots/shot2.png' %}" alt="Portfolio Screenshot 2" class="screenshot-img">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="{% static 'shots/shot3.png' %}" alt="Portfolio Screenshot 3" class="screenshot-img">
+                    </div>
+                </div>
+                
+                <div class="arrow-external">
+                    <div class="sliding-arrow">
+                        <i class="material-icons arrow-icon">arrow_forward</i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Start -->
+            <div class="section">
+                <div class="info-box">
+                    <p><strong>How to use this guide:</strong> After copying the full portfolio code, each line number matches a spot in your HTML file. Use Ctrl+G (or Cmd+G on Mac) to jump directly to any line.</p>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>⚠️ IMPORTANT:</strong> Some placeholder Django URLs are included to help you replace them easily. If you don’t remove or update them with your correct URLs, errors may occur when you run the page!</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>🔧 Quick Line Number Verification:</strong>
+                    <br>• Press Ctrl+G in your editor and type the line number
+                    <br>• Look for the exact text mentioned in the "Item" column
+                    <br>• If content doesn't match, search for the text using Ctrl+F
+                    <br>• Edit the sections you need, and remove the sections you don’t need (remove last to maintain the line numbers for all editing)
+                    </p>
+                </div>
+
+                <!-- SECTION 1: CRITICAL CHANGES -->
+                <h2 class="section-title">
+                    Section 1: Critical Changes
+                    <span class="priority-badge priority-critical">MUST CHANGE</span>
+                </h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Line Numbers</th>
+                            <th style="width: 35%;">Item</th>
+                            <th style="width: 45%;">What to Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- META & SEO -->
+                        <tr>
+                            <td><span class="line-number">7</span></td>
+                            <td><strong>Page Title</strong></td>
+                            <td>Change "Developer Portfolio" to your name
+                                <div class="item-description">Appears in browser tab</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">10-12</span></td>
+                            <td><strong>Meta Description</strong></td>
+                            <td>Update description with your specialization
+                                <div class="item-description">Shows in Google search results</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">12</span></td>
+                            <td><strong>Author Name</strong></td>
+                            <td>Change "Irshaduu" to your name</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">15-18</span></td>
+                            <td><strong>Open Graph Tags</strong></td>
+                            <td>Update title, description for social sharing
+                                <div class="item-description">Shows when shared on Facebook, LinkedIn</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">21-24</span></td>
+                            <td><strong>Twitter Card Tags</strong></td>
+                            <td>Update title, description for Twitter sharing</td>
+                        </tr>
+                        
+                        <!-- HERO SECTION -->
+                        <tr>
+                            <td><span class="line-number">2132</span></td>
+                            <td><strong>Profile Photo URL</strong></td>
+                            <td>Replace with your profile image path
+                                <div class="item-description">Main profile picture</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2132</span></td>
+                            <td><strong>Profile Photo Alt Text</strong></td>
+                            <td>Change alt="Irshaduu" to your name
+                                <div class="item-description">Important for accessibility & SEO</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2147</span></td>
+                            <td><strong>Your Name</strong></td>
+                            <td>Replace "Vladimir Putin" with your actual name
+                                <div class="item-description">Main heading with your name</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2150</span></td>
+                            <td><strong>Your Position/Title</strong></td>
+                            <td>Change "Python Django Developer" to your role
+                                <div class="item-description">Your professional title</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2152</span></td>
+                            <td><strong>Hero Tagline</strong></td>
+                            <td>Update "Building robust web applications..."
+                                <div class="item-description">Your personal branding statement</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2137, 2141</span></td>
+                            <td><strong>Main Skills Display</strong></td>
+                            <td>Update Python, Django to your main 2 skills
+                                <div class="item-description">Shows below profile photo</div>
+                            </td>
+                        </tr>
+                        
+                        <!-- LINKS -->
+                        <tr>
+                            <td><span class="line-number">2156</span></td>
+                            <td><strong>Resume Link</strong></td>
+                            <td>Replace Google Drive link with your resume</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2169</span></td>
+                            <td><strong>LinkedIn URL</strong></td>
+                            <td>Update with your LinkedIn profile link</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2173</span></td>
+                            <td><strong>GitHub URL</strong></td>
+                            <td>Update with your GitHub profile link</td>
+                        </tr>
+                        
+                        <!-- CONTACT -->
+                        <tr>
+                            <td><span class="line-number">2764</span></td>
+                            <td><strong>Phone Number (Display)</strong></td>
+                            <td>Replace +91 9446549626 with your number</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2765</span></td>
+                            <td><strong>Phone Number (Copy Function)</strong></td>
+                            <td>Update number in copyToClipboard function
+                                <div class="item-description">For copy button functionality</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2779</span></td>
+                            <td><strong>Email Address (Display)</strong></td>
+                            <td>Replace support@entri.me with your email</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2780</span></td>
+                            <td><strong>Email Address (Copy Function)</strong></td>
+                            <td>Update email in copyToClipboard function</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2791</span></td>
+                            <td><strong>WhatsApp Link</strong></td>
+                            <td>Update phone number in WhatsApp link
+                                <div class="item-description">Format: +[country code][number]</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- SECTION 2: CONTENT CUSTOMIZATION -->
+                <h2 class="section-title">
+                    Section 2: Content Customization
+                    <span class="priority-badge priority-high">SHOULD CHANGE</span>
+                </h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Line Numbers</th>
+                            <th style="width: 35%;">Item</th>
+                            <th style="width: 45%;">What to Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- CERTIFICATES -->
+                        <tr>
+                            <td><span class="line-number">2188</span></td>
+                            <td><strong>Certificate 1 Icon</strong></td>
+                            <td>Material Icons name (e.g., "school", "workspace_premium")</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2193</span></td>
+                            <td><strong>Certificate 1 Title</strong></td>
+                            <td>Replace "Python Programming with Django"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2194</span></td>
+                            <td><strong>Certificate 1 Issuer</strong></td>
+                            <td>Replace "Entri Elevate / NSDC, 2025"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2196</span></td>
+                            <td><strong>Certificate 1 Grade</strong></td>
+                            <td>Replace "Grade: A+" with your grade/level</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2197</span></td>
+                            <td><strong>Certificate 1 Link</strong></td>
+                            <td>Update Google Drive link to your certificate</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2206</span></td>
+                            <td><strong>Certificate 2 Icon</strong></td>
+                            <td>Material Icons name</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2211</span></td>
+                            <td><strong>Certificate 2 Title</strong></td>
+                            <td>Replace "Certification Python Programming"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2212</span></td>
+                            <td><strong>Certificate 2 Issuer</strong></td>
+                            <td>Replace "Illinois Institute of Technology, USA, 2025"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2214</span></td>
+                            <td><strong>Certificate 2 Grade</strong></td>
+                            <td>Replace "Professional" with your grade</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2215</span></td>
+                            <td><strong>Certificate 2 Link</strong></td>
+                            <td>Update Google Drive link to your certificate</td>
+                        </tr>
+                        
+                        <!-- SKILLS -->
+                        <tr>
+                            <td><span class="line-number">2234-2377</span></td>
+                            <td><strong>Skills List (Digital Board)</strong></td>
+                            <td>Add/remove/modify all skill badges
+                                <div class="item-description">Currently 18 skills listed twice for scrolling effect. Update each skill name and icon.</div>
+                            </td>
+                        </tr>
+                        
+                        <!-- MAIN PROJECT -->
+                        <tr>
+                            <td><span class="line-number">2414</span></td>
+                            <td><strong>Main Project Link</strong></td>
+                            <td>Update href="#" with your project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2417</span></td>
+                            <td><strong>Main Project Icon</strong></td>
+                            <td>Change "language" to relevant Material Icon
+                                <div class="item-description">Choose icon that represents your project</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2419</span></td>
+                            <td><strong>Main Project Title</strong></td>
+                            <td>Replace "ChatLink" with your project name</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2421</span></td>
+                            <td><strong>Main Project Description</strong></td>
+                            <td>Write your project description (2-3 sentences)
+                                <div class="item-description">Explain what your project does</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2422-2427</span></td>
+                            <td><strong>Main Project Tech Tags</strong></td>
+                            <td>Update technology badges (Django, Real-time Chat, etc.)
+                                <div class="item-description">List your actual tech stack</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2435</span></td>
+                            <td><strong>Main Project Image 1</strong></td>
+                            <td>Replace image path and alt text</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2438</span></td>
+                            <td><strong>Main Project Image 2</strong></td>
+                            <td>Replace image path and alt text</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2441</span></td>
+                            <td><strong>Main Project Image 3</strong></td>
+                            <td>Replace image path and alt text</td>
+                        </tr>
+                        
+                        <!-- PROJECT 1 -->
+                        <tr>
+                            <td><span class="line-number">2468</span></td>
+                            <td><strong>Project 1 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2499</span></td>
+                            <td><strong>Project 1 Icon</strong></td>
+                            <td>Change "home" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2501</span></td>
+                            <td><strong>Project 1 Title</strong></td>
+                            <td>Replace "Real Estate Listing"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2503</span></td>
+                            <td><strong>Project 1 Description</strong></td>
+                            <td>Write your project description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2505-2510</span></td>
+                            <td><strong>Project 1 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2474, 2477, 2480</span></td>
+                            <td><strong>Project 1 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- PROJECT 2 -->
+                        <tr>
+                            <td><span class="line-number">2515</span></td>
+                            <td><strong>Project 2 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2546</span></td>
+                            <td><strong>Project 2 Icon</strong></td>
+                            <td>Change "article" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2548</span></td>
+                            <td><strong>Project 2 Title</strong></td>
+                            <td>Replace "Travel Blog Site"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2550</span></td>
+                            <td><strong>Project 2 Description</strong></td>
+                            <td>Write your project description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2552-2557</span></td>
+                            <td><strong>Project 2 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2521, 2524, 2527</span></td>
+                            <td><strong>Project 2 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- PROJECT 3 -->
+                        <tr>
+                            <td><span class="line-number">2562</span></td>
+                            <td><strong>Project 3 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2593</span></td>
+                            <td><strong>Project 3 Icon</strong></td>
+                            <td>Change "shopping_cart" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2595</span></td>
+                            <td><strong>Project 3 Title</strong></td>
+                            <td>Replace "E-Commerce"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2597</span></td>
+                            <td><strong>Project 3 Description</strong></td>
+                            <td>Write your project description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2599-2604</span></td>
+                            <td><strong>Project 3 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2568, 2571, 2574</span></td>
+                            <td><strong>Project 3 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- MINI WORK 1 -->
+                        <tr>
+                            <td><span class="line-number">2615</span></td>
+                            <td><strong>Mini Work 1 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2646</span></td>
+                            <td><strong>Mini Work 1 Icon</strong></td>
+                            <td>Change "school" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2648</span></td>
+                            <td><strong>Mini Work 1 Title</strong></td>
+                            <td>Replace "Teacher Tribute"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2650</span></td>
+                            <td><strong>Mini Work 1 Description</strong></td>
+                            <td>Write your mini work description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2652-2655</span></td>
+                            <td><strong>Mini Work 1 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2621, 2624, 2627</span></td>
+                            <td><strong>Mini Work 1 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- MINI WORK 2 -->
+                        <tr>
+                            <td><span class="line-number">2660</span></td>
+                            <td><strong>Mini Work 2 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2691</span></td>
+                            <td><strong>Mini Work 2 Icon</strong></td>
+                            <td>Change "fitness_center" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2693</span></td>
+                            <td><strong>Mini Work 2 Title</strong></td>
+                            <td>Replace "Motivation for a Friend"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2695</span></td>
+                            <td><strong>Mini Work 2 Description</strong></td>
+                            <td>Write your mini work description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2697-2700</span></td>
+                            <td><strong>Mini Work 2 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2666, 2669, 2672</span></td>
+                            <td><strong>Mini Work 2 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- MINI WORK 3 -->
+                        <tr>
+                            <td><span class="line-number">2705</span></td>
+                            <td><strong>Mini Work 3 Link</strong></td>
+                            <td>Update href with project URL</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2736</span></td>
+                            <td><strong>Mini Work 3 Icon</strong></td>
+                            <td>Change "menu_book" to relevant Material Icon</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2738</span></td>
+                            <td><strong>Mini Work 3 Title</strong></td>
+                            <td>Replace "Quran Verses Jar"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2740</span></td>
+                            <td><strong>Mini Work 3 Description</strong></td>
+                            <td>Write your mini work description</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2742-2745</span></td>
+                            <td><strong>Mini Work 3 Tech Tags</strong></td>
+                            <td>Update technology badges</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2711, 2714, 2717</span></td>
+                            <td><strong>Mini Work 3 Images</strong></td>
+                            <td>Replace 3 screenshot paths and alt text</td>
+                        </tr>
+                        
+                        <!-- CONTACT CTA -->
+                        <tr>
+                            <td><span class="line-number">2788</span></td>
+                            <td><strong>Contact CTA Heading</strong></td>
+                            <td>Change "Let's Work Together" if desired</td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2789</span></td>
+                            <td><strong>Contact CTA Text</strong></td>
+                            <td>Update "Have a project or opportunity in mind..."
+                                <div class="item-description">Your call-to-action message</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- SECTION 3: OPTIONAL CUSTOMIZATION -->
+                <h2 class="section-title">
+                    Section 3: Optional Customization
+                    <span class="priority-badge priority-medium">NICE TO HAVE</span>
+                </h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Line Numbers</th>
+                            <th style="width: 35%;">Item</th>
+                            <th style="width: 45%;">What to Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- HERO ICONS -->
+                        <tr>
+                            <td><span class="line-number">2148</span></td>
+                            <td><strong>Hero Profession Icon</strong></td>
+                            <td>Change "laptop" to another Material Icon
+                                <div class="item-description">Icon next to your position title</div>
+                            </td>
+                        </tr>
+                        
+                        <!-- COLOR SCHEME -->
+                        <tr>
+                            <td><span class="line-number">30-43</span></td>
+                            <td><strong>CSS Color Variables</strong></td>
+                            <td>Customize color scheme:
+                                <div class="item-description">
+                                    --primary: #1a365d (dark blue)<br>
+                                    --secondary: #2c5282 (medium blue)<br>
+                                    --accent: #3182ce (bright blue)<br>
+                                    --accent-light: #63b3ed (light blue)
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <!-- ANIMATIONS -->
+                        <tr>
+                            <td><span class="line-number">2801-2822</span></td>
+                            <td><strong>Vanta.js Background Settings</strong></td>
+                            <td>Adjust animated background:
+                                <div class="item-description">
+                                    - quantity: 2.0 (number of birds)<br>
+                                    - color1: 0x3b82f6 (bird color 1)<br>
+                                    - color2: 0x1d4ed8 (bird color 2)<br>
+                                    - birdSize, speedLimit, etc.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2948-2958</span></td>
+                            <td><strong>Image Slider Speed</strong></td>
+                            <td>Change autoplay interval (currently 2000ms = 2 seconds)
+                                <div class="item-description">Controls project image slideshow speed</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="line-number">2846-2888</span></td>
+                            <td><strong>Skills Board Scroll Speed</strong></td>
+                            <td>Adjust animation duration (currently 30s)
+                                <div class="item-description">How fast skills scroll across screen</div>
+                            </td>
+                        </tr>
+                        
+                        <!-- SKILLS LIST LINK -->
+                        <tr>
+                            <td><span class="line-number">2391</span></td>
+                            <td><strong>Skills List Page Link</strong></td>
+                            <td>Update href to your skills list page (if you create one)
+                                <div class="item-description">The "List" button in Skills section</div>
+                            </td>
+                        </tr>
+                        
+                        <!-- ACCESSIBILITY -->
+                        <tr>
+                            <td><span class="line-number">All Images</span></td>
+                            <td><strong>Image Alt Text</strong></td>
+                            <td>Update all alt="" attributes with descriptive text
+                                <div class="item-description">Important for screen readers and SEO</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- TIPS SECTION -->
+                <h2 class="section-title">Pro Tips</h2>
+                
+                <div class="info-box">
+                    <p><strong>💡 Material Icons Reference:</strong> Browse available icons at <a href="https://fonts.google.com/icons" target="_blank" style="color: #93c5fd;">fonts.google.com/icons</a></p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>🎨 Color Tools:</strong> Use a color picker to convert colors to hex format. Online tools like "HTML Color Picker" can help you choose matching color schemes.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>📸 Image Optimization:</strong> Compress your images before uploading to improve page load speed. Recommended size: under 500KB per image.</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>✅ Testing Checklist:</strong>
+                        <br>• Test all links (resume, LinkedIn, GitHub, projects)
+                        <br>• Check image carousel on all projects
+                        <br>• Verify contact buttons (phone, email, WhatsApp)
+                        <br>• Test on mobile devices
+                        <br>• Check copy buttons for phone/email
+                    </p>
+                </div>
+                
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💪 Everything seems big until you start working on it. Happy customizing!</p>
+        </div>
+    </div>
+</body>
+</html>
